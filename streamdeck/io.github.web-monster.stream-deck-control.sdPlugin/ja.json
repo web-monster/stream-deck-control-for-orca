@@ -1,0 +1,24 @@
+{
+  "Name": "Orca用 Stream Deck コントロール",
+  "Description": "AIの上限、エージェント、ボットをStream Deckに。",
+  "io.github.web-monster.stream-deck-control.agents": {
+    "Name": "エージェントとボット",
+    "Tooltip": "実行中・待機中・完了したOrcaエージェントと、あなたを待つボットのタスク。押す: 次に対応が必要なもの。長押し: 最後に動いたエージェント。"
+  },
+  "io.github.web-monster.stream-deck-control.limits": {
+    "Name": "AIの上限",
+    "Tooltip": "Orcaが追跡するAIアカウントの残り上限。押す: 更新。長押し: 残り / 使用量。"
+  },
+  "io.github.web-monster.stream-deck-control.health": {
+    "Name": "Macの状態",
+    "Tooltip": "メモリ圧迫、スワップ、MCPプロセス。押す: 更新。長押し: 一時停止中のアプリを再開。"
+  },
+  "io.github.web-monster.stream-deck-control.message": {
+    "Name": "クイックメッセージ",
+    "Tooltip": "保存したメッセージをOrcaのエージェントやボットに送信。長押し: すぐ送信。"
+  },
+  "io.github.web-monster.stream-deck-control.launch": {
+    "Name": "エージェント起動",
+    "Tooltip": "保存したプロンプトでエージェントを起動。長押し: 逆の方法（チャット / ターミナル）。"
+  }
+}

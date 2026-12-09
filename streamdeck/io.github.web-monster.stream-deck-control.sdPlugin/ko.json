@@ -1,0 +1,24 @@
+{
+  "Name": "Orca용 Stream Deck 컨트롤",
+  "Description": "AI 한도, 에이전트, 봇을 Stream Deck에서.",
+  "io.github.web-monster.stream-deck-control.agents": {
+    "Name": "에이전트와 봇",
+    "Tooltip": "작업 중·대기 중·완료된 Orca 에이전트와 나를 기다리는 봇 작업. 누르기: 다음 대기 항목. 길게: 마지막 활성 에이전트."
+  },
+  "io.github.web-monster.stream-deck-control.limits": {
+    "Name": "AI 한도",
+    "Tooltip": "Orca가 추적하는 AI 계정의 남은 한도. 누르기: 새로고침. 길게: 남은 양 / 사용량."
+  },
+  "io.github.web-monster.stream-deck-control.health": {
+    "Name": "Mac 상태",
+    "Tooltip": "메모리 압력, 스왑, MCP 프로세스. 누르기: 새로고침. 길게: 일시정지된 앱 재개."
+  },
+  "io.github.web-monster.stream-deck-control.message": {
+    "Name": "빠른 메시지",
+    "Tooltip": "저장한 메시지를 Orca 에이전트나 봇에게 보내기. 길게: 바로 보내기."
+  },
+  "io.github.web-monster.stream-deck-control.launch": {
+    "Name": "에이전트 실행",
+    "Tooltip": "저장한 프롬프트로 에이전트 시작. 길게: 반대 방식(채팅 / 터미널)."
+  }
+}

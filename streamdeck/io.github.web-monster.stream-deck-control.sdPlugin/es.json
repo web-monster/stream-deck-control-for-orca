@@ -1,0 +1,24 @@
+{
+  "Name": "Control de Stream Deck para Orca",
+  "Description": "Límites de IA, agentes y bots en tu Stream Deck.",
+  "io.github.web-monster.stream-deck-control.agents": {
+    "Name": "Agentes y bots",
+    "Tooltip": "Agentes de Orca activos, en espera y listos, y tareas de bots que te esperan. Pulsar: el siguiente que te necesita. Mantener: el último activo."
+  },
+  "io.github.web-monster.stream-deck-control.limits": {
+    "Name": "Límites de IA",
+    "Tooltip": "Límites restantes de cualquier cuenta de IA que Orca sigue. Pulsar: actualizar. Mantener: restante / usado."
+  },
+  "io.github.web-monster.stream-deck-control.health": {
+    "Name": "Salud del Mac",
+    "Tooltip": "Presión de memoria, swap y procesos MCP. Pulsar: actualizar. Mantener: reanudar apps pausadas."
+  },
+  "io.github.web-monster.stream-deck-control.message": {
+    "Name": "Mensaje rápido",
+    "Tooltip": "Envía un mensaje guardado a un agente o bot de Orca. Mantener: enviar ya."
+  },
+  "io.github.web-monster.stream-deck-control.launch": {
+    "Name": "Lanzar agente",
+    "Tooltip": "Inicia un agente con un prompt guardado. Mantener: al revés (chat / terminal)."
+  }
+}

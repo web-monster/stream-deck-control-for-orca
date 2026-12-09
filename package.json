@@ -1,0 +1,18 @@
+{
+  "name": "stream-deck-control-for-orca",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI limits, agents and bots on your Stream Deck: a Stream Deck plugin and an Orca plugin.",
+  "license": "MIT",
+  "author": "web-monster",
+  "repository": "github:web-monster/stream-deck-control-for-orca",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test",
+    "render": "node streamdeck/io.github.web-monster.stream-deck-control.sdPlugin/bin/plugin.js --demo --render dist/keys",
+    "pack": "node scripts/pack.mjs",
+    "images": "node scripts/build-images.mjs",
+    "validate:streamdeck": "npx --yes @elgato/cli@latest validate streamdeck/io.github.web-monster.stream-deck-control.sdPlugin",
+    "validate:orca": "orca plugin validate ."
+  }
+}

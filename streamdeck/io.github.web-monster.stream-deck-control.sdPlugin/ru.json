@@ -1,0 +1,24 @@
+{
+  "Name": "Stream Deck Control for Orca",
+  "Description": "Лимиты ИИ, агенты и боты Orca на Stream Deck.",
+  "io.github.web-monster.stream-deck-control.agents": {
+    "Name": "Агенты и боты",
+    "Tooltip": "Агенты Orca, которые работают, ждут или закончили, и задачи ботов, которые ждут тебя. Нажатие — следующий, кто ждёт. Удержание — последний активный агент."
+  },
+  "io.github.web-monster.stream-deck-control.limits": {
+    "Name": "Лимиты ИИ",
+    "Tooltip": "Остаток лимитов любого аккаунта из Orca. Нажатие — обновить, удержание — осталось / использовано."
+  },
+  "io.github.web-monster.stream-deck-control.health": {
+    "Name": "Состояние Mac",
+    "Tooltip": "Давление памяти, swap и процессы MCP. Нажатие — обновить, удержание — снять паузу с приложений."
+  },
+  "io.github.web-monster.stream-deck-control.message": {
+    "Name": "Быстрое сообщение",
+    "Tooltip": "Отправить сохранённое сообщение агенту или боту Orca. Удержание — отправить сразу."
+  },
+  "io.github.web-monster.stream-deck-control.launch": {
+    "Name": "Запуск агента",
+    "Tooltip": "Запустить агента с сохранённой задачей. Удержание — другим способом (чат / терминал)."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "Name": "Orca 的 Stream Deck 控制",
+  "Description": "在 Stream Deck 上查看 AI 額度、代理與機器人。",
+  "io.github.web-monster.stream-deck-control.agents": {
+    "Name": "代理與機器人",
+    "Tooltip": "正在執行、等待與已完成的 Orca 代理，以及等你處理的機器人任務。按下：下一個需要你的。長按：最近活躍的代理。"
+  },
+  "io.github.web-monster.stream-deck-control.limits": {
+    "Name": "AI 額度",
+    "Tooltip": "Orca 追蹤的任一 AI 帳戶的剩餘額度。按下：重新整理。長按：剩餘 / 已用。"
+  },
+  "io.github.web-monster.stream-deck-control.health": {
+    "Name": "Mac 狀態",
+    "Tooltip": "記憶體壓力、交換與 MCP 程序。按下：重新整理。長按：恢復已暫停的 App。"
+  },
+  "io.github.web-monster.stream-deck-control.message": {
+    "Name": "快速訊息",
+    "Tooltip": "向 Orca 代理或機器人傳送預存訊息。長按：立即傳送。"
+  },
+  "io.github.web-monster.stream-deck-control.launch": {
+    "Name": "啟動代理",
+    "Tooltip": "用預存提示詞啟動代理。長按：另一種方式（聊天 / 終端機）。"
+  }
+}

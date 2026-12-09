@@ -1,0 +1,114 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "io.github.web-monster.stream-deck-control",
+  "Name": "Stream Deck Control for Orca",
+  "Version": "1.0.0.0",
+  "Author": "web-monster",
+  "Description": "AI limits, agents and bots on your Stream Deck: how much of every AI subscription is left, which Orca agents work or wait for you, bot tasks that need an answer, Mac memory under an agent swarm, and one-press messages and agent launches.",
+  "URL": "https://github.com/web-monster/stream-deck-control-for-orca",
+  "SupportURL": "https://github.com/web-monster/stream-deck-control-for-orca/issues",
+  "Category": "Stream Deck Control for Orca",
+  "CategoryIcon": "imgs/category",
+  "Icon": "imgs/plugin",
+  "CodePath": "bin/plugin.js",
+  "SDKVersion": 2,
+  "Nodejs": {
+    "Version": "24"
+  },
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "13"
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "io.github.web-monster.stream-deck-control.agents",
+      "Name": "Agents & Bots",
+      "Tooltip": "Working, waiting and finished Orca agents, plus bot tasks and decisions that wait for you. Press: the next one that needs you. Hold: the agent active last.",
+      "Icon": "imgs/action-agents",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/key-agents",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "io.github.web-monster.stream-deck-control.limits",
+      "Name": "AI Limits",
+      "Tooltip": "Remaining limits of any AI account Orca tracks: Claude, Codex, Gemini and more. Press: refresh. Hold: remaining / used.",
+      "Icon": "imgs/action-limits",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/key-limits",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "io.github.web-monster.stream-deck-control.health",
+      "Name": "Mac Health",
+      "Tooltip": "Memory pressure, swap and MCP server processes of your agent swarm. Press: refresh. Hold: resume paused apps.",
+      "Icon": "imgs/action-health",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/key-health",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "io.github.web-monster.stream-deck-control.message",
+      "Name": "Quick Message",
+      "Tooltip": "Send a saved message to an Orca agent or bot chat. Press: send. Hold: send now, steering the running turn.",
+      "Icon": "imgs/action-message",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "imgs/key-message",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "io.github.web-monster.stream-deck-control.launch",
+      "Name": "Launch Agent",
+      "Tooltip": "Start an agent in a workspace with a saved prompt. Press: launch. Hold: launch the other way (chat / terminal).",
+      "Icon": "imgs/action-launch",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "imgs/key-launch",
+          "ShowTitle": false
+        }
+      ]
+    }
+  ]
+}

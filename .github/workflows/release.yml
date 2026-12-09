@@ -1,0 +1,36 @@
+name: Release
+# Pushing a vX.Y.Z tag publishes that version: the Orca catalog lists the tag, and this workflow
+# attaches the Stream Deck package to a GitHub release.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+  id-token: write # keyless signing of the build attestation (Sigstore)
+  attestations: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Tag matches the version in package.json
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm test
+      - run: npm run pack
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/*.streamDeckPlugin
+      - name: Release notes from CHANGELOG.md
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          awk -v v="$v" '/^## /{p = index($0, v) > 0} p' CHANGELOG.md | sed '1d' > dist/notes.md
+          test -s dist/notes.md || echo "See CHANGELOG.md" > dist/notes.md
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.streamDeckPlugin dist/SHA256SUMS --title "$GITHUB_REF_NAME" --notes-file dist/notes.md
