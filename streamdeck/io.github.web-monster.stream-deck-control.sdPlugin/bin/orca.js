@@ -77,13 +77,22 @@ function rpc(method, params = {}, timeoutMs = 4000) {
   });
 }
 
+// The CLI prints one JSON envelope, pretty-printed over many lines, sometimes after other output.
+function parseCliJson(stdout) {
+  const text = String(stdout || '');
+  try { return JSON.parse(text); } catch {}
+  const i = text.indexOf('{');
+  const k = text.lastIndexOf('}');
+  if (i < 0 || k <= i) return null;
+  try { return JSON.parse(text.slice(i, k + 1)); } catch { return null; }
+}
+
 function cli(args, timeoutMs = 10000) {
   return new Promise((resolve, reject) => {
     const bin = orcaBin();
     if (!bin) return reject(Object.assign(new Error('orca CLI not found'), { code: 'no_cli' }));
     execFile(bin, [...args, '--json'], { timeout: timeoutMs, maxBuffer: 32 * 1024 * 1024 }, (err, stdout) => {
-      let j = null;
-      try { j = JSON.parse(String(stdout).split('\n').find((l) => l.trim().startsWith('{')) || 'null'); } catch {}
+      const j = parseCliJson(stdout);
       if (j && j.ok) return resolve(j.result);
       if (j && j.error) return reject(Object.assign(new Error(j.error.code || 'orca error'), { code: j.error.code }));
       reject(err || new Error('orca CLI gave no answer'));
@@ -109,4 +118,4 @@ function openUrl(url) {
   return new Promise((resolve) => execFile('/usr/bin/open', [url], { timeout: 5000 }, (err) => resolve(!err)));
 }
 
-module.exports = { HOME, ORCA_SUPPORT, readMeta, running, rpc, cli, call, raise, openUrl };
+module.exports = { HOME, ORCA_SUPPORT, readMeta, running, rpc, cli, call, raise, openUrl, parseCliJson };

@@ -3,7 +3,7 @@
   "execution": "trusted-worker",
   "id": "stream-deck-control",
   "name": "Stream Deck Control for Orca",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "AI limits, agents and bots on your Stream Deck: what is left of every AI subscription, which agents need you, bot tasks waiting for an answer, Mac memory under an agent swarm, and one-press messages and launches.",
   "author": {
     "name": "web-monster",

@@ -37,7 +37,7 @@ function makeCommands({ log, agents, demo }) {
   // Options for the key settings.
   async function messageTargets() {
     await agents.refresh();
-    return agents.chats().map((a) => ({ id: a.orcaSessionId, label: `${a.workspace ? `${a.workspace} · ` : ''}${a.title}`.slice(0, 80) }));
+    return agents.chats().map((a) => ({ id: a.orcaSessionId || a.address, label: `${a.workspace ? `${a.workspace} · ` : ''}${a.title}`.slice(0, 80) }));
   }
   async function launchOptions() {
     const [ags, wts] = await Promise.all([loadInstalled(), loadWorktrees()]);
@@ -47,19 +47,29 @@ function makeCommands({ log, agents, demo }) {
   function resolveTarget(target) {
     if (target !== NEXT_TARGET) return target;
     const s = agents.summary();
-    return s.next && s.next.orcaSessionId ? s.next.orcaSessionId : null;
+    const n = s.next;
+    return n && n.kind === 'agent' ? n.orcaSessionId || n.address || null : null;
   }
 
+  // Chats take `orca agent send`; terminal agents refuse it, so the message is typed into their
+  // terminal and submitted (`orca terminal send --enter`), as the person at the keyboard would.
   async function sendMessage({ target, text, now }) {
     const id = resolveTarget(target);
     if (!id || !text || !text.trim()) return false;
     if (demo) return true;
+    await agents.refresh();
+    const a = agents.findAgent(id);
+    const terminal = a && a.address.startsWith('term_') ? a.address : id.startsWith('term_') ? id : null;
     try {
-      await orca.cli(['agent', 'send', id.startsWith('orca_session_id:') ? id : `orca_session_id:${id}`, text, ...(now ? ['--now'] : [])], 20000);
-      log(`message sent (${text.length} chars)`);
+      if (terminal) {
+        await orca.cli(['terminal', 'send', '--terminal', terminal, '--text', text, '--enter'], 20000);
+      } else {
+        await orca.cli(['agent', 'send', id.startsWith('orca_session_id:') ? id : `orca_session_id:${id}`, text, ...(now ? ['--now'] : [])], 20000);
+      }
+      log(`message sent to a ${terminal ? 'terminal' : 'chat'} agent (${text.length} chars)`);
       return true;
     } catch (e) {
-      log(`message failed: ${e.message}`);
+      log(`message failed: ${e.code || e.message}`);
       return false;
     }
   }

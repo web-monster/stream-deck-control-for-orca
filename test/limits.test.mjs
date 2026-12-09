@@ -24,3 +24,11 @@ test('copes with an empty or odd answer', () => {
   assert.equal(normalize({}).size, 0)
   assert.equal(normalize({ rateLimits: { cursor: { status: 'unavailable' } } }).size, 0)
 })
+
+test('reads the CLI envelope however it is printed', () => {
+  const { parseCliJson } = require('../streamdeck/io.github.web-monster.stream-deck-control.sdPlugin/bin/orca.js')
+  const env = { ok: true, result: { agents: [{ id: 'claude' }] } }
+  assert.deepEqual(parseCliJson(JSON.stringify(env, null, 2)), env)
+  assert.deepEqual(parseCliJson(`warning: something\n${JSON.stringify(env, null, 2)}\n`), env)
+  assert.equal(parseCliJson('not json'), null)
+})

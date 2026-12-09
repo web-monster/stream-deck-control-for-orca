@@ -1,6 +1,6 @@
 {
   "name": "stream-deck-control-for-orca",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "AI limits, agents and bots on your Stream Deck: a Stream Deck plugin and an Orca plugin.",
   "license": "MIT",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- **Launch Agent** now lists your agents and workspaces, and launching works: answers of the `orca` command line printed over several lines were not read.
+- **Quick Message** reaches terminal agents too: they refuse `orca agent send`, so the message is now typed into their terminal and submitted. Chats still get `orca agent send`.
+- Marking finished agents read through the deck works again (same command-line fix).
+
 ## 1.0.0
 
 First release.

@@ -297,10 +297,11 @@ function makeAgents({ log, ackFile, demo }) {
     return ok;
   }
 
-  // For the Quick message settings: every chat an agent or bot runs in.
-  const chats = () => snapshot.agents.filter((a) => a.orcaSessionId);
+  // For the Quick message settings: every agent a message can reach (chats and terminal agents).
+  const chats = () => snapshot.agents.filter((a) => a.orcaSessionId || a.address.startsWith('term_'));
+  const findAgent = (id) => snapshot.agents.find((a) => a.orcaSessionId === id || a.address === id) || null;
 
-  return { refresh, summary, press, latest, chats, snapshot: () => snapshot };
+  return { refresh, summary, press, latest, chats, findAgent, snapshot: () => snapshot };
 }
 
 module.exports = { makeAgents };
