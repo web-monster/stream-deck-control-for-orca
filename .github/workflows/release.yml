@@ -33,4 +33,8 @@ jobs:
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.streamDeckPlugin dist/SHA256SUMS --title "$GITHUB_REF_NAME" --notes-file dist/notes.md
+        run: |
+          # The narrated tour is made outside CI (voice and music); carry it from the previous release,
+          # so README's releases/latest/download link keeps working.
+          gh release download --pattern 'stream-deck-control-for-orca-tour.mp4' --dir dist || true
+          gh release create "$GITHUB_REF_NAME" dist/*.streamDeckPlugin dist/SHA256SUMS $(ls dist/*-tour.mp4 2>/dev/null) --title "$GITHUB_REF_NAME" --notes-file dist/notes.md

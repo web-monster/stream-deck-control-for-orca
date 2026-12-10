@@ -13,7 +13,6 @@
     "pack": "node scripts/pack.mjs",
     "images": "node scripts/build-images.mjs",
     "validate:streamdeck": "node scripts/pack.mjs && npx --yes @elgato/cli@latest validate dist/stage/io.github.web-monster.stream-deck-control.sdPlugin",
-    "validate:orca": "orca plugin validate .",
-    "video": "node scripts/build-video.mjs"
+    "validate:orca": "orca plugin validate ."
   }
 }
