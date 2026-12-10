@@ -3,7 +3,7 @@
   "execution": "trusted-worker",
   "id": "stream-deck-control",
   "name": "Stream Deck Control for Orca",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "AI limits, agents and bots on your Stream Deck, and in an Orca panel: what is left of every AI subscription, which agents need you, bot tasks waiting for an answer, your Mac under an agent swarm, and one-press messages and launches.",
   "author": {
     "name": "web-monster",
@@ -19,25 +19,25 @@
   },
   "screenshots": [
     {
-      "path": "images/screenshots/keys.png",
+      "path": "images/screenshots/keys.jpg",
       "alt": "Every key the plugin offers: Agents & Bots, AI Limits for Claude, Codex and Gemini, Mac Health, Quick Message and Launch Agent",
       "caption": "Every key, one glance: agents, limits for every account, Mac health, messages and launches",
       "theme": "dark"
     },
     {
-      "path": "images/screenshots/panel.png",
+      "path": "images/screenshots/panel.jpg",
       "alt": "The Stream Deck panel in Orca's right sidebar: agents and bot tasks that need you, limits of every AI account, and Mac memory",
       "caption": "No Stream Deck? The same view in an Orca panel, plus “2 need you” in the status bar",
       "theme": "dark"
     },
     {
-      "path": "images/screenshots/attention.png",
+      "path": "images/screenshots/attention.jpg",
       "alt": "The Agents & Bots key turns amber when an agent or a bot task waits for you, and one press opens it",
       "caption": "Something needs you? The key lights up, and one press takes you there",
       "theme": "dark"
     },
     {
-      "path": "images/screenshots/languages.png",
+      "path": "images/screenshots/languages.jpg",
       "alt": "The same keys in English, German, Japanese, Chinese and Russian",
       "caption": "Nine languages, switchable per deck",
       "theme": "dark"
@@ -96,6 +96,9 @@
   "capabilities": [
     {
       "kind": "agent:read"
+    },
+    {
+      "kind": "workspace:write"
     }
   ]
 }

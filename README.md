@@ -22,8 +22,8 @@ Each key is set up in its settings in the Elgato Stream Deck app: the account fo
 
 **Ready-made layouts.** Drag any key onto your deck, open its settings and press **Set up the ready-made layout**: the plugin adds a *Stream Deck Control for Orca* profile for your device (Mini, Stream Deck / MK.2, XL or Stream Deck +) with every key in place, and switches to it. Your own profiles stay as they are. The layouts are new: if one looks wrong on your device, please open an issue.
 
-![Every key](images/screenshots/keys.png)
-![Attention](images/screenshots/attention.png)
+![Every key](images/screenshots/keys.jpg)
+![Attention](images/screenshots/attention.jpg)
 
 ## In Orca: the Stream Deck panel
 
@@ -33,13 +33,13 @@ No Stream Deck at hand? The Orca plugin shows the same things in Orca itself:
 - a **status bar item**, “2 need you”, shown only while something waits; click it to open the next one;
 - **Cmd+Alt+N** (*Open the next agent that needs you*) from anywhere in Orca, the same as pressing the Agents key.
 
-![The panel in Orca](images/screenshots/panel.png)
+![The panel in Orca](images/screenshots/panel.jpg)
 
 ## Languages
 
 English, Deutsch, Español, Français, 日本語, 한국어, 简体中文, 繁體中文 and Русский. The keys follow the Elgato app's language, or pick one in any key's settings. Translations other than English were machine-made: corrections are welcome.
 
-![Languages](images/screenshots/languages.png)
+![Languages](images/screenshots/languages.jpg)
 
 ## Install
 
@@ -62,6 +62,8 @@ The Stream Deck plugin runs in the Elgato app's own Node.js and has no dependenc
 - **Decisions** from `orchestration.gateList`.
 - **Messages and launches** through `orca agent send` and `orca agent launch`.
 - **Mac health** from `memory_pressure`, `sysctl vm.swapusage` and `ps`.
+
+Inside Orca the plugin uses these only to read. Opening an agent from the panel, the status bar or Cmd+Alt+N goes through Orca's Host API (`terminal.focus`, `workspace.open`), which is why the Orca plugin asks for *workspace* access next to *agent status*.
 
 Several of these are not documented public APIs of Orca and may change with an Orca update. Every one fails soft: the key says *no data* or *no link* and the others keep working. See [docs/how-it-works.md](docs/how-it-works.md).
 

@@ -2,7 +2,7 @@
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
   "UUID": "io.github.web-monster.stream-deck-control",
   "Name": "Stream Deck Control for Orca",
-  "Version": "1.1.0.0",
+  "Version": "1.1.1.0",
   "Author": "web-monster",
   "Description": "AI limits, agents and bots on your Stream Deck: how much of every AI subscription is left, which Orca agents work or wait for you, bot tasks that need an answer, Mac memory under an agent swarm, and one-press messages and agent launches.",
   "URL": "https://github.com/web-monster/stream-deck-control-for-orca",

@@ -1,7 +1,7 @@
 # Privacy
 
 - **No network.** The plugin opens no connection of its own beyond the Elgato app's local WebSocket and Orca's local socket. AI usage numbers come from Orca, which fetches them as it does for its own UI.
-- **No tokens.** The plugin never reads, stores or sends any provider's credentials. The only secret it touches is Orca's per-launch runtime token, read from Orca's own file to talk to Orca, never written anywhere.
+- **No tokens.** The plugin never reads, stores or sends any provider's credentials. The only secret it touches is Orca's per-launch runtime token, read from Orca's own file to talk to Orca, never written anywhere. Inside Orca, the Orca plugin uses that token only for read-only lookups (`worktree.ps`, `accounts.list`, `orchestration.runList`, `orchestration.gateList`); it shows agents through Orca's Host API, with the `workspace:write` capability you approve, so those actions are in Orca's audit log.
 - **What it stores**, in `~/Library/Application Support/stream-deck-control-for-orca/`:
   - `prefs.json`: language and remaining/used mode;
   - `acks.json`: which finished agents you opened from the deck (pane ids and times, pruned after 7 days);

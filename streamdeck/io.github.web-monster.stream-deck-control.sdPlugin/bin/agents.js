@@ -25,7 +25,54 @@ const RECENT_WALK_IDLE_MS = 10_000;
 const ACK_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const GATES_EVERY_MS = 10_000;
 
-function makeAgents({ log, ackFile, demo }) {
+// How a picked item is shown in Orca. The Stream Deck app (outside Orca) uses Orca's local runtime
+// socket and CLI; Orca's own plugin worker passes `nav` built on Orca's Host API instead.
+function runtimeNav(log) {
+  return {
+    raise: () => orca.raise(),
+    openBot: (botId, number) => orca.openUrl(`orca://bot/${botId}?botItem=${number}`),
+    focusTerminal: async (terminalId) => { await orca.rpc('terminal.focus', { terminal: terminalId }); return true; },
+    async focusAgent(a) {
+      const i = a.paneKey.indexOf(':');
+      const reveal = async () => {
+        const r = await orca.rpc('terminal.reveal', { worktreeId: a.worktreeId, tabId: a.paneKey.slice(0, i), leafId: a.paneKey.slice(i + 1) });
+        if (r && r.reveal && r.reveal.navigated === false) throw new Error('not navigated');
+      };
+      try {
+        if (a.address.startsWith('term_')) {
+          const r = await orca.rpc('terminal.focus', { terminal: a.address });
+          if (r && r.focus && r.focus.navigated === false) await reveal();
+        } else {
+          await reveal();
+        }
+        return true;
+      } catch (e) {
+        log(`focus via runtime failed (${e.message}), trying the CLI`);
+        if (!a.address.startsWith('term_')) return false;
+        try { await orca.cli(['terminal', 'switch', '--terminal', a.address]); return true; } catch (e2) {
+          log(`focus via CLI failed: ${e2.message}`);
+          return false;
+        }
+      }
+    },
+    markRead(worktreeId) {
+      orca.cli(['worktree', 'set', '--worktree', `id:${worktreeId}`, '--read'])
+        .catch(() => orca.cli(['worktree', 'set', '--worktree', worktreeId, '--read']))
+        .catch((e) => log(`mark read failed: ${e.message}`));
+    },
+  };
+}
+
+// Orca's workspace id, the one its Host API takes (workspace.open): `identity:<key>` for a worktree, the
+// worktree id itself for a folder. The CLI prints it as address.worktree; the runtime gives identity.key.
+function workspaceIdOf(w) {
+  if (w.address && w.address.worktree) return w.address.worktree;
+  if (w.identity && w.identity.key) return `identity:${w.identity.key}`;
+  return String(w.worktreeId || '').startsWith('folder:') ? w.worktreeId : '';
+}
+
+function makeAgents({ log, ackFile, demo, nav }) {
+  nav = nav || runtimeNav(log);
   // ---------- acks: finished agents read through the deck, persisted ----------
   // The Stream Deck plugin and the Orca plugin's worker share this file: each re-reads it when the
   // other has written, and merges before writing, so an agent opened on one side is read on both.
@@ -150,6 +197,7 @@ function makeAgents({ log, ackFile, demo }) {
             address: a.address || '',
             orcaSessionId: a.orcaSessionId || '',
             worktreeId: w.worktreeId,
+            workspaceId: workspaceIdOf(w),
             title: a.taskTitle || a.conversationName || a.displayName || w.displayName || w.repo || '?',
             workspace: w.displayName || w.repo || '',
             agentType: a.agentType || '',
@@ -231,52 +279,26 @@ function makeAgents({ log, ackFile, demo }) {
   }
 
   // ---------- focusing ----------
-  async function focusAgent(a) {
-    const i = a.paneKey.indexOf(':');
-    const reveal = async () => {
-      const r = await orca.rpc('terminal.reveal', { worktreeId: a.worktreeId, tabId: a.paneKey.slice(0, i), leafId: a.paneKey.slice(i + 1) });
-      if (r && r.reveal && r.reveal.navigated === false) throw new Error('not navigated');
-    };
-    try {
-      if (a.address.startsWith('term_')) {
-        const r = await orca.rpc('terminal.focus', { terminal: a.address });
-        if (r && r.focus && r.focus.navigated === false) await reveal();
-      } else {
-        await reveal();
-      }
-      return true;
-    } catch (e) {
-      log(`focus via runtime failed (${e.message}), trying the CLI`);
-      if (!a.address.startsWith('term_')) return false;
-      try { await orca.cli(['terminal', 'switch', '--terminal', a.address]); return true; } catch (e2) {
-        log(`focus via CLI failed: ${e2.message}`);
-        return false;
-      }
-    }
-  }
-
   async function focus(a) {
     if (demo) return true;
-    orca.raise();
+    if (nav.raise) nav.raise();
     if (a.kind === 'bot') {
       // Orca's own deep link to a bot task: opens the task card with its question.
       if (!/^[A-Za-z0-9_-]{1,128}$/.test(a.botId) || !(a.number > 0)) return false;
-      return orca.openUrl(`orca://bot/${a.botId}?botItem=${a.number}`);
+      return nav.openBot(a.botId, a.number);
     }
     if (a.kind === 'gate') {
       if (a.coordinator && a.coordinator.startsWith('term_')) {
-        try { await orca.rpc('terminal.focus', { terminal: a.coordinator }); } catch {}
+        try { await nav.focusTerminal(a.coordinator); } catch {}
       }
       return true;
     }
-    return focusAgent(a);
+    return nav.focusAgent(a);
   }
 
   function markWorktreeReadIfClear(worktreeId) {
-    if (demo || snapshot.agents.some((x) => x.worktreeId === worktreeId && x.unread)) return;
-    orca.cli(['worktree', 'set', '--worktree', `id:${worktreeId}`, '--read'])
-      .catch(() => orca.cli(['worktree', 'set', '--worktree', worktreeId, '--read']))
-      .catch((e) => log(`mark read failed: ${e.message}`));
+    if (demo || !nav.markRead || snapshot.agents.some((x) => x.worktreeId === worktreeId && x.unread)) return;
+    nav.markRead(worktreeId);
   }
 
   function ack(a) {

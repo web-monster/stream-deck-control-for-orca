@@ -5,11 +5,14 @@
 //   - "Open the next agent that needs you" (Cmd+Alt+N), the same as pressing the deck's Agents key;
 //   - on every agent status change it touches a small file the Stream Deck plugin watches, so keys
 //     update at once instead of on the next poll.
-// The data comes from the same code the Stream Deck plugin runs (streamdeck/…/bin), through Orca's
-// local runtime socket and `orca` command line. The worker writes only
-// ~/Library/Application Support/stream-deck-control-for-orca/.
+// The data comes from the same code the Stream Deck plugin runs (streamdeck/…/bin). Inside Orca that
+// code only reads: Orca's local runtime socket (or `orca` command line) is used for `worktree.ps`,
+// `accounts.list`, `orchestration.runList` and `orchestration.gateList`, which have no Host API yet,
+// and bot-items.sqlite is opened read-only. Everything that changes what Orca shows goes through the
+// Host API with the capabilities the manifest declares: `terminal.focus` and `workspace.open`
+// (workspace:write). The one exception is a bot task, opened with Orca's own orca://bot deep link.
+// The worker writes only ~/Library/Application Support/stream-deck-control-for-orca/.
 
-import { execFile } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -55,12 +58,31 @@ function deckStatus() {
   return `Stream Deck plugin ${d.version} is running with ${d.keys} key${d.keys === 1 ? '' : 's'} on the deck.`
 }
 
-const openUrl = (url) => new Promise((resolve) => execFile('/usr/bin/open', [url], { timeout: 5000 }, (err) => resolve(!err)))
-
 export default function activate(orca) {
   const log = (m) => orca.log(m)
   fs.mkdirSync(DIR, { recursive: true })
-  const agents = require(BIN + 'agents.js').makeAgents({ log, ackFile: path.join(DIR, 'acks.json'), demo: null })
+  const runtime = require(BIN + 'orca.js')
+  // Showing an item in Orca: Host API only (no runtime token for anything that moves the window).
+  const host = orca.host
+  const nav = {
+    raise: null, // terminal.focus and workspace.open bring Orca's window forward themselves
+    openBot: (botId, number) => runtime.openUrl(`orca://bot/${botId}?botItem=${number}`),
+    async focusTerminal(terminalId) {
+      if (!host.has('terminal.focus')) return false
+      return (await host.call('terminal.focus', { terminalId })).focused
+    },
+    async focusAgent(a) {
+      if (a.address.startsWith('term_') && host.has('terminal.focus')) {
+        try { if ((await host.call('terminal.focus', { terminalId: a.address })).focused) return true } catch (e) { log(`terminal.focus failed: ${e.code || e.message}`) }
+      }
+      if (a.workspaceId && host.has('workspace.open')) {
+        try { await host.call('workspace.open', { workspaceId: a.workspaceId }); return true } catch (e) { log(`workspace.open failed: ${e.code || e.message}`) }
+      }
+      return false
+    },
+    markRead: null, // no Host API marks a workspace read; acks.json still keeps it off the deck
+  }
+  const agents = require(BIN + 'agents.js').makeAgents({ log, ackFile: path.join(DIR, 'acks.json'), demo: null, nav })
   const limits = require(BIN + 'limits.js').makeLimits({ log, demo: null })
   const health = require(BIN + 'health.js').makeHealth({ log, demo: null })
   // Orca's UI language: panels know it (orca.locale) and tell the worker, which keeps it for the status bar.
@@ -152,7 +174,6 @@ export default function activate(orca) {
   })
   orca.panels.handle('resume', async () => ({ resumed: await health.resumeStopped() }))
   orca.panels.handle('activityMonitor', async () => { health.openActivityMonitor(); return { ok: true } })
-  orca.panels.handle('install', async () => ({ ok: await openUrl(RELEASES) }))
 
   // ----- commands -----
   orca.commands.register('deck.next', async () => {
@@ -160,11 +181,7 @@ export default function activate(orca) {
     setTimeout(tick, 300)
     return ok ? undefined : 'Nothing needs you right now.'
   })
-  orca.commands.register('deck.install', async () => {
-    return (await openUrl(RELEASES))
-      ? 'Opened the latest release in your browser: download the .streamDeckPlugin file and double-click it.'
-      : `Open ${RELEASES} and download the .streamDeckPlugin file.`
-  })
+  orca.commands.register('deck.install', () => `Download the .streamDeckPlugin file from ${RELEASES} and double-click it. The Stream Deck panel's link opens that page for you.`)
   orca.commands.register('deck.status', () => deckStatus())
 
   return () => clearInterval(timer)

@@ -59,6 +59,7 @@
   const $ = (id) => document.getElementById(id)
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
   const ask = (name, input = {}, timeoutMs = 20000) => orca.plugin.request(name, input, { timeoutMs })
+  const RELEASES = 'https://github.com/web-monster/stream-deck-control-for-orca/releases/latest'
 
   document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = T(e.dataset.t) })
 
@@ -164,7 +165,8 @@
     const c = $('deck'); c.textContent = ''; c.className = 'chip'
     if (d && d.seen && d.ageMin <= 3) { c.textContent = T('deck_on', d.keys); c.classList.add('on'); return }
     const a = el('a', '', d && d.seen ? T('deck_off') : T('deck_none')); a.href = '#'
-    a.onclick = (e) => { e.preventDefault(); ask('install') }
+    // Opened from the click itself: Orca's shell.openExternal needs the user's gesture.
+    a.onclick = (e) => { e.preventDefault(); orca.shell.openExternal(RELEASES).catch(() => {}) }
     c.appendChild(a)
   }
 

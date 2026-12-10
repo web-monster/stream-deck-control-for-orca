@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1
+
+- **Inside Orca, agents open through Orca's Host API.** The panel, the status bar item and Cmd+Alt+N now call `terminal.focus` (or `workspace.open` for a chat) instead of Orca's private runtime socket, so Orca checks them against the plugin's capabilities and records them in its audit log. The Orca plugin now asks for the `workspace:write` capability; Orca will ask you to approve it once. Inside Orca the runtime socket is used only to read agents, limits and decisions.
+- The panel's *Install the Stream Deck plugin* link opens the releases page through Orca (`shell.openExternal`); the command of that name shows the address.
+- The Stream Deck keys work as before.
+- Smaller download: screenshots are JPEG and the README demo GIF is 640 px wide (the plugin folder went from 10.7 MB to 5.7 MB).
+
 ## 1.1.0
 
 - **Stream Deck panel in Orca.** The Orca plugin adds a panel to the right sidebar: what needs you (agents, bot tasks, decisions) with one click to open each, every AI account's limits with reset times, your Mac's memory pressure, swap and MCP servers (with *Resume* for paused apps), and whether the deck is connected. Works without a Stream Deck.

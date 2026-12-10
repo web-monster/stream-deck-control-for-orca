@@ -27,15 +27,17 @@
 
 The runtime socket's address and per-launch token are in `~/Library/Application Support/orca/orca-runtime.json`. The plugin uses that file only when it belongs to the current user and is not readable by anyone else.
 
+Inside Orca, the Orca plugin's worker runs this same code but uses the runtime socket (or the CLI) only for the read-only lookups above that have no Host API yet: `worktree.ps`, `accounts.list`, `orchestration.runList` and `orchestration.gateList`. A test (`test/worker-readonly.test.mjs`) runs the worker against a fake Orca and fails on any other runtime call.
+
 Each `accounts.list` call makes Orca fetch fresh usage from every provider, which is why limits are polled rarely.
 
 ## What it does
 
-| Action | How |
-|---|---|
-| Focus an agent | runtime `terminal.focus` (terminal agents) or `terminal.reveal` (chats), then `open -b com.stablyai.orca` |
-| Open a bot task | `open orca://bot/<bot id>?botItem=<number>` (Orca's own link) |
-| Mark a finished agent read | `orca worktree set --worktree id:<id> --read`, plus a local list of what you opened from the deck (`acks.json`), because Orca keeps a per-agent unread flag of its own |
+| Action | From a Stream Deck key | From Orca (panel, status bar, Cmd+Alt+N) |
+|---|---|---|
+| Focus an agent | runtime `terminal.focus` (terminal agents) or `terminal.reveal` (chats), then `open -b com.stablyai.orca` | Host API `terminal.focus`, or `workspace.open` for a chat (capability `workspace:write`) |
+| Open a bot task | `open orca://bot/<bot id>?botItem=<number>` (Orca's own link) | the same link |
+| Mark a finished agent read | `orca worktree set --worktree id:<id> --read`, plus a local list of what you opened (`acks.json`), because Orca keeps a per-agent unread flag of its own | only `acks.json` (no Host API marks a workspace read) |
 | Send a message | `orca agent send orca_session_id:<id> <text> [--now]` |
 | Launch an agent | `orca agent launch --agent <id> [--worktree id:<id>] [--prompt <text>] [--surface chat\|terminal] --focus` |
 | Resume paused apps | `kill -CONT` on this user's processes in state `T`. It never kills or stops anything. |

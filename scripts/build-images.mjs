@@ -107,7 +107,7 @@ ${txt(960, 150, 64, '#ffffff', 'Your whole Orca setup on one Stream Deck', 700, 
 ${txt(960, 210, 30, '#94a3b8', 'Every key updates live and does something when you press or hold it', 500, 'middle')}
 ${body}
 </svg>`
-  rasterize('screenshots/keys', svg, 1920, 1200, 'png')
+  rasterize('screenshots/keys', svg, 1920, 1200, 'jpeg')
 }
 
 // ---------- screenshot 2: attention, 1920x1200 ----------
@@ -130,7 +130,7 @@ ${txt(960, 150, 64, '#ffffff', 'Something needs you? The key lights up.', 700, '
 ${txt(960, 212, 32, '#94a3b8', 'Press: jump to the next agent, bot task or decision that waits for you. Hold: the agent active last.', 500, 'middle')}
 ${body}
 </svg>`
-  rasterize('screenshots/attention', svg, 1920, 1200, 'png')
+  rasterize('screenshots/attention', svg, 1920, 1200, 'jpeg')
 }
 
 // ---------- screenshot 3: languages, 1920x1200 ----------
@@ -150,7 +150,7 @@ ${txt(960, 150, 64, '#ffffff', 'Nine languages', 700, 'middle')}
 ${txt(960, 212, 32, '#94a3b8', 'English, Deutsch, Español, Français, 日本語, 한국어, 简体中文, 繁體中文 and Русский', 500, 'middle')}
 ${rows}
 </svg>`
-  rasterize('screenshots/languages', svg, 1920, 1200, 'png')
+  rasterize('screenshots/languages', svg, 1920, 1200, 'jpeg')
 }
 
 // ---------- screenshot 4: the panel in Orca, 1920x1200 ----------
@@ -202,7 +202,7 @@ ${bullets}
 <rect x="${px - 14}" y="${py - 14}" width="${pw + 28}" height="${ph + 28}" rx="22" fill="#0b0b0e" stroke="#2e2e34" stroke-width="2"/>
 <image x="${px}" y="${py}" width="${pw}" height="${ph}" href="data:image/png;base64,${png64}"/>
 </svg>`
-  rasterize('screenshots/panel', svg, 1920, 1200, 'png')
+  rasterize('screenshots/panel', svg, 1920, 1200, 'jpeg')
 }
 
 fs.rmSync(tmp, { recursive: true, force: true })
