@@ -13,7 +13,7 @@
 
 ## Ready-made layouts
 
-`scripts/profiles.mjs` describes one profile per device (Mini, Stream Deck / MK.2, XL, Stream Deck +). `scripts/pack.mjs` builds them into the package as `profiles/*.streamDeckProfile`: they are archives, so they exist only in the release, never in the repository. *Set up the ready-made layout* in a key's settings sends `switchToProfile` for that key's device; the Elgato app asks to install the profile the first time, then shows it. Only the Mini layout was tried on a real device so far.
+`scripts/profiles.mjs` describes one profile per device (Mini, Stream Deck / MK.2, XL, Stream Deck +). `scripts/pack.mjs` builds them into the package as `profiles/*.streamDeckProfile`: they are archives, so they exist only in the release, never in the repository. *Set up the ready-made layout* in a key's settings sends `switchToProfile` for that key's device; the Elgato app asks to install the profile the first time, then shows it.
 
 ## What the Stream Deck plugin reads
 

@@ -20,7 +20,7 @@ The keys in the GIF and the video are the plugin's own drawing on demo data; the
 
 Each key is set up in its settings in the Elgato Stream Deck app: the account for a limits key, the chat and text for a message, the agent, workspace and prompt for a launch. Put as many as you like on a deck, for example one limits key per account.
 
-**Ready-made layouts.** Drag any key onto your deck, open its settings and press **Set up the ready-made layout**: the plugin adds a *Stream Deck Control for Orca* profile for your device (Mini, Stream Deck / MK.2, XL or Stream Deck +) with every key in place, and switches to it. Your own profiles stay as they are. The Mini layout is tried on a real device; the others are new, so please report anything odd.
+**Ready-made layouts.** Drag any key onto your deck, open its settings and press **Set up the ready-made layout**: the plugin adds a *Stream Deck Control for Orca* profile for your device (Mini, Stream Deck / MK.2, XL or Stream Deck +) with every key in place, and switches to it. Your own profiles stay as they are. The layouts are new: if one looks wrong on your device, please open an issue.
 
 ![Every key](images/screenshots/keys.png)
 ![Attention](images/screenshots/attention.png)
