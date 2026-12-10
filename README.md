@@ -2,9 +2,9 @@
 
 **AI limits, agents & bots on your Stream Deck.** See how much of every AI subscription is left, which [Orca](https://www.onorca.dev) agents are working or waiting for you, which bot tasks need an answer, how your Mac copes with an agent swarm, and send a message or launch an agent with one press.
 
-![Stream Deck Control for Orca in action: agents finish, a bot asks, one press opens the task, limits, Mac health, a quick message](images/demo.gif)
+![Stream Deck Control for Orca in action: agents finish, a bot asks, one press opens the task, limits, Mac health, a quick message](https://github.com/web-monster/stream-deck-control-for-orca/raw/media/demo.gif)
 
-A 26-second tour, rendered from the plugin's own key drawing on demo data. [Download it as MP4](https://github.com/web-monster/stream-deck-control-for-orca/releases/download/v1.0.1/demo.mp4).
+A 26-second tour, rendered from the plugin's own key drawing on demo data. [Download it as MP4](https://github.com/web-monster/stream-deck-control-for-orca/raw/media/demo.mp4).
 
 ## Keys
 

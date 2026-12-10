@@ -1,7 +1,8 @@
 // Builds the demo video from real key renders on demo data: a Stream Deck Mini going through a short
 // story (agents finish, a bot asks, a press, limits, Mac health, a message), with captions.
 //   dist/demo.mp4 (1920x1080, for the release and social posts)
-//   images/demo.gif (960x540, for the README; GIFs are allowed in the repository, MP4 is not)
+//   dist/demo.gif (960x540, for the README)
+// Both are published on the `media` branch, never on main: the Orca catalog takes only text and static images.
 // macOS only: headless Google Chrome draws each scene, ffmpeg cross-fades them.
 //
 //   node scripts/build-video.mjs
@@ -134,7 +135,7 @@ fs.mkdirSync(path.join(root, 'dist'), { recursive: true })
 const mp4 = path.join(root, 'dist/demo.mp4')
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, '-filter_complex', chain.replace(/;$/, ''), '-map', '[v]', '-r', '30', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-movflags', '+faststart', mp4], { stdio: 'inherit' })
 
-const gif = path.join(root, 'images/demo.gif')
+const gif = path.join(root, 'dist/demo.gif')
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', mp4, '-vf', 'fps=12,scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle', gif], { stdio: 'inherit' })
 
 for (const f of [mp4, gif]) console.log(`${path.relative(root, f)} ${(fs.statSync(f).size / 1024 / 1024).toFixed(1)} MB`)
