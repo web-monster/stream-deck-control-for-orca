@@ -45,6 +45,9 @@
   <div class="row"><label data-t="limits_show"></label>
     <select id="limitsMode"><option value="left" data-t="remaining"></option><option value="used" data-t="used"></option></select></div>
   <div class="hint" data-t="global_hint"></div>
+  <div class="sep"></div>
+  <div class="row"><button id="layout" data-t="layout" style="margin-left:0"></button></div>
+  <div class="hint" data-t="layout_hint"></div>
 
 <script>
   // Key settings. Per key: limits account, message target/text, launch agent/workspace/prompt.
@@ -56,63 +59,72 @@
       launch_hint: 'Press: start the agent with this prompt. Hold: start it the other way (chat ↔ terminal).',
       agents_hint: 'Numbers: working · waiting for you (incl. bot tasks and decisions) · done and unread. Press: the next one that needs you. Hold: the agent active last.',
       health_hint: 'Memory pressure, swap and MCP server processes. Press: refresh. Hold: resume paused apps, or open Activity Monitor.',
-      global_hint: 'Language and limits mode apply to every key of this plugin.' },
+      global_hint: 'Language and limits mode apply to every key of this plugin.',
+      layout: 'Set up the ready-made layout', layout_hint: 'Adds a “Stream Deck Control for Orca” profile for this device with every key in place and switches to it. Your own profiles stay as they are.' },
     ru: { account: 'Аккаунт', send_to: 'Кому', text: 'Сообщение', label: 'Подпись', agent: 'Агент', workspace: 'Воркспейс', prompt: 'Задача', open_as: 'Открыть как', as_setting: 'Как в настройках Orca', chat: 'Чат', terminal: 'Терминал', language: 'Язык', limits_show: 'Лимиты', remaining: 'Сколько осталось', used: 'Сколько использовано', auto: 'Авто (как в Stream Deck)', next: 'Следующий, кто ждёт меня', any_ws: 'Текущий воркспейс',
       limits_hint: 'Любой аккаунт из Orca. Нажатие — обновить, удержание — осталось / использовано.',
       message_hint: 'Нажатие — отправить (в очередь после текущего хода). Удержание — отправить сразу, вмешавшись в текущий ход.',
       launch_hint: 'Нажатие — запустить агента с этой задачей. Удержание — запустить другим способом (чат ↔ терминал).',
       agents_hint: 'Цифры: идут · ждут тебя (вместе с задачами ботов и решениями) · готово и не прочитано. Нажатие — следующий, кто ждёт. Удержание — последний активный агент.',
       health_hint: 'Давление памяти, swap и процессы MCP-серверов. Нажатие — обновить. Удержание — снять паузу с приложений или открыть Мониторинг системы.',
-      global_hint: 'Язык и режим лимитов действуют на все кнопки плагина.' },
+      global_hint: 'Язык и режим лимитов действуют на все кнопки плагина.',
+      layout: 'Поставить готовую раскладку', layout_hint: 'Добавляет для этого устройства профиль «Stream Deck Control for Orca» со всеми кнопками и переключается на него. Ваши профили не меняются.' },
     de: { account: 'Konto', send_to: 'Senden an', text: 'Nachricht', label: 'Tastentitel', agent: 'Agent', workspace: 'Workspace', prompt: 'Prompt', open_as: 'Öffnen als', as_setting: 'Wie in Orca', chat: 'Chat', terminal: 'Terminal', language: 'Sprache', limits_show: 'Limits zeigen', remaining: 'Verbleibend', used: 'Genutzt', auto: 'Automatisch (Stream Deck)', next: 'Nächster, der mich braucht', any_ws: 'Aktueller Workspace',
       limits_hint: 'Jedes Konto, das Orca verfolgt. Drücken: aktualisieren. Halten: verbleibend / genutzt.',
       message_hint: 'Drücken: senden (nach dem laufenden Zug). Halten: sofort senden.',
       launch_hint: 'Drücken: Agent mit diesem Prompt starten. Halten: andersherum starten (Chat ↔ Terminal).',
       agents_hint: 'Zahlen: aktiv · warten auf dich · fertig und ungelesen. Drücken: der Nächste, der dich braucht. Halten: zuletzt aktiver Agent.',
       health_hint: 'Speicherdruck, Swap und MCP-Prozesse. Drücken: aktualisieren. Halten: pausierte Apps fortsetzen oder Aktivitätsanzeige öffnen.',
-      global_hint: 'Sprache und Limit-Modus gelten für alle Tasten dieses Plugins.' },
+      global_hint: 'Sprache und Limit-Modus gelten für alle Tasten dieses Plugins.',
+      layout: 'Fertiges Layout einrichten', layout_hint: 'Fügt für dieses Gerät ein Profil „Stream Deck Control for Orca“ mit allen Tasten hinzu und wechselt dorthin. Ihre eigenen Profile bleiben unverändert.' },
     es: { account: 'Cuenta', send_to: 'Enviar a', text: 'Mensaje', label: 'Título', agent: 'Agente', workspace: 'Espacio', prompt: 'Prompt', open_as: 'Abrir como', as_setting: 'Como en Orca', chat: 'Chat', terminal: 'Terminal', language: 'Idioma', limits_show: 'Límites', remaining: 'Restante', used: 'Usado', auto: 'Auto (Stream Deck)', next: 'El siguiente que me necesita', any_ws: 'Espacio actual',
       limits_hint: 'Cualquier cuenta que Orca sigue. Pulsar: actualizar. Mantener: restante / usado.',
       message_hint: 'Pulsar: enviar (tras el turno actual). Mantener: enviar ya.',
       launch_hint: 'Pulsar: iniciar el agente con este prompt. Mantener: iniciarlo al revés (chat ↔ terminal).',
       agents_hint: 'Números: activos · esperándote · listos sin leer. Pulsar: el siguiente que te necesita. Mantener: el último agente activo.',
       health_hint: 'Presión de memoria, swap y procesos MCP. Pulsar: actualizar. Mantener: reanudar apps pausadas o abrir el Monitor de Actividad.',
-      global_hint: 'El idioma y el modo de límites se aplican a todas las teclas.' },
+      global_hint: 'El idioma y el modo de límites se aplican a todas las teclas.',
+      layout: 'Configurar el diseño listo', layout_hint: 'Añade a este dispositivo un perfil «Stream Deck Control for Orca» con todas las teclas y cambia a él. Tus perfiles no cambian.' },
     fr: { account: 'Compte', send_to: 'Envoyer à', text: 'Message', label: 'Titre', agent: 'Agent', workspace: 'Espace', prompt: 'Prompt', open_as: 'Ouvrir en', as_setting: 'Comme dans Orca', chat: 'Chat', terminal: 'Terminal', language: 'Langue', limits_show: 'Limites', remaining: 'Restant', used: 'Utilisé', auto: 'Auto (Stream Deck)', next: 'Le prochain qui m’attend', any_ws: 'Espace actuel',
       limits_hint: 'Tout compte suivi par Orca. Appui : actualiser. Maintien : restant / utilisé.',
       message_hint: 'Appui : envoyer (après le tour en cours). Maintien : envoyer tout de suite.',
       launch_hint: 'Appui : lancer l’agent avec ce prompt. Maintien : l’inverse (chat ↔ terminal).',
       agents_hint: 'Chiffres : actifs · vous attendent · finis non lus. Appui : le prochain qui vous attend. Maintien : le dernier agent actif.',
       health_hint: 'Pression mémoire, swap et processus MCP. Appui : actualiser. Maintien : reprendre les apps en pause ou ouvrir le Moniteur d’activité.',
-      global_hint: 'La langue et le mode des limites valent pour toutes les touches.' },
+      global_hint: 'La langue et le mode des limites valent pour toutes les touches.',
+      layout: 'Installer la disposition prête', layout_hint: 'Ajoute à cet appareil un profil « Stream Deck Control for Orca » avec toutes les touches et y bascule. Vos profils restent inchangés.' },
     ja: { account: 'アカウント', send_to: '送信先', text: 'メッセージ', label: 'キー名', agent: 'エージェント', workspace: 'ワークスペース', prompt: 'プロンプト', open_as: '開き方', as_setting: 'Orcaの設定どおり', chat: 'チャット', terminal: 'ターミナル', language: '言語', limits_show: '上限の表示', remaining: '残り', used: '使用量', auto: '自動 (Stream Deck)', next: '次に対応が必要なエージェント', any_ws: '現在のワークスペース',
       limits_hint: 'Orcaが追跡する任意のアカウント。押す: 更新。長押し: 残り / 使用量。',
       message_hint: '押す: 送信（現在のターンの後）。長押し: すぐ送信。',
       launch_hint: '押す: このプロンプトで起動。長押し: 逆の方法で起動（チャット ↔ ターミナル）。',
       agents_hint: '数字: 実行中 · あなた待ち · 完了・未読。押す: 次に対応が必要なもの。長押し: 最後に動いたエージェント。',
       health_hint: 'メモリ圧迫、スワップ、MCPプロセス。押す: 更新。長押し: 一時停止中のアプリを再開、またはアクティビティモニタを開く。',
-      global_hint: '言語と上限の表示はこのプラグインの全キーに適用されます。' },
+      global_hint: '言語と上限の表示はこのプラグインの全キーに適用されます。',
+      layout: '既製のレイアウトを設定', layout_hint: 'すべてのキーを配置した「Stream Deck Control for Orca」プロファイルをこのデバイスに追加して切り替えます。既存のプロファイルは変わりません。' },
     ko: { account: '계정', send_to: '받는 곳', text: '메시지', label: '키 이름', agent: '에이전트', workspace: '워크스페이스', prompt: '프롬프트', open_as: '열기 방식', as_setting: 'Orca 설정대로', chat: '채팅', terminal: '터미널', language: '언어', limits_show: '한도 표시', remaining: '남은 양', used: '사용량', auto: '자동 (Stream Deck)', next: '나를 기다리는 다음 에이전트', any_ws: '현재 워크스페이스',
       limits_hint: 'Orca가 추적하는 모든 계정. 누르기: 새로고침. 길게: 남은 양 / 사용량.',
       message_hint: '누르기: 보내기(현재 턴 다음). 길게: 바로 보내기.',
       launch_hint: '누르기: 이 프롬프트로 시작. 길게: 반대 방식으로 시작(채팅 ↔ 터미널).',
       agents_hint: '숫자: 작업 · 나를 대기 · 완료·안 읽음. 누르기: 다음 대기 항목. 길게: 마지막 활성 에이전트.',
       health_hint: '메모리 압력, 스왑, MCP 프로세스. 누르기: 새로고침. 길게: 일시정지된 앱 재개 또는 활성 상태 보기 열기.',
-      global_hint: '언어와 한도 표시는 이 플러그인의 모든 키에 적용됩니다.' },
+      global_hint: '언어와 한도 표시는 이 플러그인의 모든 키에 적용됩니다.',
+      layout: '기본 레이아웃 설정', layout_hint: '모든 키가 배치된 “Stream Deck Control for Orca” 프로필을 이 기기에 추가하고 전환합니다. 기존 프로필은 그대로 유지됩니다.' },
     zh_CN: { account: '账户', send_to: '发送到', text: '消息', label: '按键标题', agent: '代理', workspace: '工作区', prompt: '提示词', open_as: '打开方式', as_setting: '按 Orca 设置', chat: '聊天', terminal: '终端', language: '语言', limits_show: '额度显示', remaining: '剩余', used: '已用', auto: '自动 (Stream Deck)', next: '下一个需要我的代理', any_ws: '当前工作区',
       limits_hint: 'Orca 跟踪的任意账户。按下：刷新。长按：剩余 / 已用。',
       message_hint: '按下：发送（排在当前回合之后）。长按：立即发送。',
       launch_hint: '按下：用此提示词启动代理。长按：以另一种方式启动（聊天 ↔ 终端）。',
       agents_hint: '数字：运行中 · 等你处理 · 已完成未读。按下：下一个需要你的。长按：最近活跃的代理。',
       health_hint: '内存压力、交换和 MCP 进程。按下：刷新。长按：恢复已暂停的应用，或打开活动监视器。',
-      global_hint: '语言和额度显示适用于本插件的所有按键。' },
+      global_hint: '语言和额度显示适用于本插件的所有按键。',
+      layout: '设置现成布局', layout_hint: '为此设备添加一个已放好所有按键的“Stream Deck Control for Orca”配置文件并切换过去。你自己的配置文件保持不变。' },
     zh_TW: { account: '帳戶', send_to: '傳送到', text: '訊息', label: '按鍵標題', agent: '代理', workspace: '工作區', prompt: '提示詞', open_as: '開啟方式', as_setting: '依 Orca 設定', chat: '聊天', terminal: '終端機', language: '語言', limits_show: '額度顯示', remaining: '剩餘', used: '已用', auto: '自動 (Stream Deck)', next: '下一個需要我的代理', any_ws: '目前工作區',
       limits_hint: 'Orca 追蹤的任一帳戶。按下：重新整理。長按：剩餘 / 已用。',
       message_hint: '按下：傳送（排在目前回合之後）。長按：立即傳送。',
       launch_hint: '按下：用此提示詞啟動代理。長按：以另一種方式啟動（聊天 ↔ 終端機）。',
       agents_hint: '數字：執行中 · 等你處理 · 已完成未讀。按下：下一個需要你的。長按：最近活躍的代理。',
       health_hint: '記憶體壓力、交換與 MCP 程序。按下：重新整理。長按：恢復已暫停的 App，或開啟活動監視器。',
-      global_hint: '語言與額度顯示適用於本外掛的所有按鍵。' },
+      global_hint: '語言與額度顯示適用於本外掛的所有按鍵。',
+      layout: '設定現成配置', layout_hint: '為此裝置新增一個已放好所有按鍵的「Stream Deck Control for Orca」設定檔並切換過去。你自己的設定檔保持不變。' },
   };
 
   let ws, uuid, action, kind = '', appLang = 'en';
@@ -166,6 +178,7 @@
   const reload = () => ws.send(JSON.stringify({ event: 'sendToPlugin', action, context: uuid, payload: { refreshOptions: true } }));
   $('reload1').onclick = reload; $('reload2').onclick = reload;
   $('language').onchange = () => { global.language = $('language').value; sendGlobal(); paintTexts(); };
+  $('layout').onclick = () => ws.send(JSON.stringify({ event: 'sendToPlugin', action, context: uuid, payload: { applyProfile: true } }));
   $('limitsMode').onchange = () => { global.limitsMode = $('limitsMode').value; sendGlobal(); };
 
   function onOptions(p) {

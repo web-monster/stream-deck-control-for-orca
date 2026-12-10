@@ -18,9 +18,9 @@ jobs:
       - run: npm test
       - name: Syntax check (the Elgato app runs these files as-is)
         run: for f in streamdeck/*.sdPlugin/bin/*.js orca/*.mjs scripts/*.mjs; do node --check "$f"; done
-      - name: Validate the Stream Deck plugin with Elgato's CLI
-        run: npx --yes @elgato/cli@latest validate streamdeck/io.github.web-monster.stream-deck-control.sdPlugin
       - name: Render every key from demo data
         run: npm run render
-      - name: Package
+      - name: Package (stages the plugin with its ready-made profiles)
         run: npm run pack
+      - name: Validate the packaged plugin with Elgato's CLI
+        run: npx --yes @elgato/cli@latest validate dist/stage/io.github.web-monster.stream-deck-control.sdPlugin

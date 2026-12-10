@@ -100,6 +100,10 @@ for (let i = 0; i < argv.length - 1; i += 2) args[argv[i].replace(/^-+/, '')] = 
 try { appLanguage = JSON.parse(args.info || '{}').application.language || 'en'; } catch {}
 
 let ws;
+// Ready-made profiles (built into the package by scripts/pack.mjs), by Elgato device type.
+const PROFILE_BY_TYPE = { 0: 'profiles/Orca', 1: 'profiles/Orca Mini', 2: 'profiles/Orca XL', 7: 'profiles/Orca Plus' };
+const devices = new Map(); // device id -> device type
+try { for (const d of JSON.parse(args.info || '{}').devices || []) devices.set(d.id, d.type); } catch {}
 const send = (obj) => { try { if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj)); } catch (e) { log(`send failed: ${e.message}`); } };
 const draw = (ctx) => {
   const k = keys.get(ctx);
@@ -243,6 +247,15 @@ function connect() {
     send({ event: 'getGlobalSettings', context: args.pluginUUID });
     log(`registered, v${PLUGIN_VERSION}, node ${process.version}, app language ${appLanguage}`);
   };
+  // Installs the profile for this key's device on first use (Elgato does that on switchToProfile), and shows it.
+  function applyProfile(context) {
+    const k = keys.get(context);
+    const type = k ? devices.get(k.device) : undefined;
+    const profile = PROFILE_BY_TYPE[type];
+    if (!k || !profile) { log(`no ready-made layout for device type ${type}`); send({ event: 'showAlert', context }); return; }
+    send({ event: 'switchToProfile', context, device: k.device, payload: { profile } });
+    log(`layout: ${profile}`);
+  }
   ws.onmessage = async (m) => {
     let msg;
     try { msg = JSON.parse(m.data); } catch { return; }
@@ -252,7 +265,7 @@ function connect() {
       switch (msg.event) {
         case 'willAppear': {
           if (!known) return;
-          keys.set(msg.context, { kind, action: msg.action, settings: (msg.payload && msg.payload.settings) || {} });
+          keys.set(msg.context, { kind, action: msg.action, device: msg.device, settings: (msg.payload && msg.payload.settings) || {} });
           draw(msg.context);
           heartbeat();
           if (kind === 'agents' || kind === 'message') tickAgents();
@@ -287,8 +300,12 @@ function connect() {
           if (p.global) applyGlobal(p.global);
           if (p.key && keys.has(msg.context)) setKeySettings(msg.context, p.key);
           if (p.refreshOptions) { await loadOptions(kind); pushOptions(); }
+          if (p.applyProfile) applyProfile(msg.context);
           break;
         }
+        case 'deviceDidConnect':
+          if (msg.deviceInfo) devices.set(msg.device, msg.deviceInfo.type);
+          break;
         case 'keyDown': {
           if (!known) break;
           const h = { fired: false, timer: null };

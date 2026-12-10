@@ -153,4 +153,56 @@ ${rows}
   rasterize('screenshots/languages', svg, 1920, 1200, 'png')
 }
 
+// ---------- screenshot 4: the panel in Orca, 1920x1200 ----------
+// The real panel page (orca/panel) in headless Chrome, with a stand-in for window.orca that answers
+// with demo data, in Orca's dark colors.
+{
+  const now = Date.now()
+  const data = {
+    agents: {
+      ok: true, working: 2, waiting: 2, errors: 0, done: 1, total: 5,
+      urgent: [
+        { id: 'bot:release:12', kind: 'bot', state: 'needs_you', title: '#12 Approve the deploy window', workspace: 'ReleaseBot', startedAt: now - 6 * 60000 },
+        { id: 'agent:a', kind: 'agent', state: 'needs_input', title: 'Checkout redesign', workspace: 'acme-web', startedAt: now - 3 * 60000 },
+      ],
+      finished: [{ id: 'agent:b', kind: 'agent', state: 'completed', title: 'Release notes', workspace: 'acme-web', startedAt: now - 14 * 60000 }],
+      next: { id: 'bot:release:12', kind: 'bot' },
+    },
+    limits: { error: '', list: [...accounts.values()] },
+    health: { ...demo.health(), pressure: 72, stopped: [101, 102] },
+    deck: { seen: true, keys: 6, ageMin: 0 },
+  }
+  const dir = path.join(tmp, 'panel')
+  fs.mkdirSync(dir, { recursive: true })
+  for (const f of ['panel.css', 'panel.js']) fs.copyFileSync(path.join(root, 'orca/panel', f), path.join(dir, f))
+  const vars = '--orca-background:#141416;--orca-foreground:#ececee;--orca-muted:#26262b;--orca-muted-foreground:#9a9aa3;--orca-border:#2e2e34;' +
+    '--orca-primary:#ececee;--orca-primary-foreground:#141416;--orca-secondary:#26262b;--orca-secondary-foreground:#ececee;--orca-radius:7px;' +
+    '--orca-font-sans:-apple-system,Helvetica Neue,sans-serif'
+  const stub = `<script>window.orca={locale:'en',plugin:{on(){},request:async(n)=>n==='health.refresh'?D.health:n==='limits.refresh'?D.limits:D}};const D=${JSON.stringify(data)};</script>`
+  const html = fs.readFileSync(path.join(root, 'orca/panel/index.html'), 'utf8')
+    .replace('<head>', `<head><style>:root{${vars}} html{zoom:2} body{width:380px}</style>`)
+    .replace('<script src="panel.js">', `${stub}<script src="panel.js">`)
+  fs.writeFileSync(path.join(dir, 'index.html'), html)
+  const shot = path.join(dir, 'panel.png')
+  execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--virtual-time-budget=3000', '--window-size=760,1830', `--screenshot=${shot}`, `file://${path.join(dir, 'index.html')}`], { stdio: 'ignore' })
+  const png64 = fs.readFileSync(shot).toString('base64')
+  const pw = 380 * 1.12, ph = 915 * 1.12, px = 1920 - pw - 170, py = (1200 - ph) / 2 + 10
+  const bullets = [
+    ['Needs you', 'agents, bot tasks and decisions, one click to open'],
+    ['AI limits', 'every account Orca tracks, with the time to reset'],
+    ['Your Mac', 'memory pressure, MCP servers, resume paused apps'],
+    ['Status bar', '“2 need you” appears only when something waits'],
+    ['Cmd+Alt+N', 'jumps to the next one from anywhere in Orca'],
+  ].map(([b, t], i) => txt(170, 470 + i * 92, 36, '#ffffff', b) + txt(170, 470 + i * 92 + 40, 27, '#94a3b8', t, 500)).join('')
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200">
+<image width="1920" height="1200" href="data:image/jpeg;base64,${jpg64('images/art/bg-shot.jpg')}"/>
+${txt(170, 230, 58, '#ffffff', 'No Stream Deck? Same view in Orca.')}
+${txt(170, 296, 32, '#94a3b8', 'A panel in the right sidebar, and a nudge in the status bar.', 500)}
+${bullets}
+<rect x="${px - 14}" y="${py - 14}" width="${pw + 28}" height="${ph + 28}" rx="22" fill="#0b0b0e" stroke="#2e2e34" stroke-width="2"/>
+<image x="${px}" y="${py}" width="${pw}" height="${ph}" href="data:image/png;base64,${png64}"/>
+</svg>`
+  rasterize('screenshots/panel', svg, 1920, 1200, 'png')
+}
+
 fs.rmSync(tmp, { recursive: true, force: true })

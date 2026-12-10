@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- **Stream Deck panel in Orca.** The Orca plugin adds a panel to the right sidebar: what needs you (agents, bot tasks, decisions) with one click to open each, every AI account's limits with reset times, your Mac's memory pressure, swap and MCP servers (with *Resume* for paused apps), and whether the deck is connected. Works without a Stream Deck.
+- **Status bar item.** “2 need you” appears in Orca's status bar only while something waits; click it to open the next one.
+- **Cmd+Alt+N** opens the next agent that needs you from anywhere in Orca.
+- **Ready-made layouts.** *Set up the ready-made layout* in any key's settings adds a profile with every key in place for a Mini, Stream Deck / MK.2, XL or Stream Deck +, and switches to it.
+- A 26-second demo video in the README.
+
 ## 1.0.1
 
 - **Launch Agent** now lists your agents and workspaces, and launching works: answers of the `orca` command line printed over several lines were not read.

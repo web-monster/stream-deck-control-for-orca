@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <div class="brand">Stream Deck Control</div>
+    <div id="deck" class="chip"></div>
+  </header>
+
+  <section>
+    <div class="head"><h2 data-t="needs"></h2><span id="needCount" class="badge"></span>
+      <button id="next" class="primary" data-t="open_next"></button></div>
+    <div class="counts"><span id="cWorking"></span><span id="cWaiting"></span><span id="cDone"></span></div>
+    <ul id="urgent" class="items"></ul>
+    <details id="doneBox" hidden><summary data-t="done_unread"></summary><ul id="finished" class="items"></ul></details>
+  </section>
+
+  <section>
+    <div class="head"><h2 data-t="limits"></h2><button id="refreshLimits" class="ghost" data-t="refresh"></button></div>
+    <div id="limits"></div>
+  </section>
+
+  <section>
+    <div class="head"><h2 data-t="mac"></h2><button id="refreshHealth" class="ghost" data-t="refresh"></button></div>
+    <div id="health"></div>
+  </section>
+
+  <footer data-t="footer"></footer>
+  <script src="panel.js"></script>
+</body>
+</html>

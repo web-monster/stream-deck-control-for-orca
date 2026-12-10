@@ -39,3 +39,25 @@ test('Orca manifest images exist', () => {
   const o = json(path.join(root, 'orca-plugin.json'))
   for (const p of [o.icon, o.cover.path, ...o.screenshots.map((s) => s.path), o.main]) assert.ok(fs.existsSync(path.join(root, p)), p)
 })
+
+test('every ready-made profile is in the manifest, for a known device', async () => {
+  const { PROFILES, manifestEntries, profileManifest } = await import('../scripts/profiles.mjs')
+  const m = json(path.join(root, 'streamdeck/io.github.web-monster.stream-deck-control.sdPlugin/manifest.json'))
+  assert.deepEqual(m.Profiles, manifestEntries())
+  const uuids = new Set(m.Actions.map((a) => a.UUID))
+  for (const p of PROFILES) {
+    const pm = profileManifest(p)
+    for (const a of Object.values(pm.Actions)) assert.ok(uuids.has(a.UUID), `${p.file}: ${a.UUID}`)
+  }
+  // The plugin maps device types to these names: keep both in step.
+  const src = fs.readFileSync(path.join(root, 'streamdeck/io.github.web-monster.stream-deck-control.sdPlugin/bin/plugin.js'), 'utf8')
+  for (const p of PROFILES) assert.ok(src.includes(`${p.deviceType}: 'profiles/${p.file}'`), p.file)
+})
+
+test('the panel and the worker agree on request names', () => {
+  const worker = fs.readFileSync(path.join(root, 'orca/worker.mjs'), 'utf8')
+  const panel = fs.readFileSync(path.join(root, 'orca/panel/panel.js'), 'utf8')
+  const handled = new Set([...worker.matchAll(/panels\.handle\('([^']+)'/g)].map((x) => x[1]))
+  const asked = new Set([...panel.matchAll(/ask\('([^']+)'/g)].map((x) => x[1]))
+  for (const n of asked) assert.ok(handled.has(n), n)
+})

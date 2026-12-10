@@ -285,6 +285,13 @@ function makeAgents({ log, ackFile, demo }) {
     return ok;
   }
 
+  // One item picked in Orca's panel: open it, and mark a finished agent read.
+  async function focusItem(a) {
+    const ok = await focus(a);
+    if (ok && a.kind === 'agent' && (a.state === 'completed' || a.state === 'error' || a.state === 'cancelled')) ack(a);
+    return ok;
+  }
+
   // Hold: straight to the agent that was active last.
   async function latest() {
     await refresh();
@@ -301,7 +308,7 @@ function makeAgents({ log, ackFile, demo }) {
   const chats = () => snapshot.agents.filter((a) => a.orcaSessionId || a.address.startsWith('term_'));
   const findAgent = (id) => snapshot.agents.find((a) => a.orcaSessionId === id || a.address === id) || null;
 
-  return { refresh, summary, press, latest, chats, findAgent, snapshot: () => snapshot };
+  return { refresh, summary, press, latest, focusItem, chats, findAgent, snapshot: () => snapshot };
 }
 
 module.exports = { makeAgents };

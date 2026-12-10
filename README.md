@@ -18,8 +18,20 @@ A 26-second tour, rendered from the plugin's own key drawing on demo data. [Down
 
 Each key is set up in its settings in the Elgato Stream Deck app: the account for a limits key, the chat and text for a message, the agent, workspace and prompt for a launch. Put as many as you like on a deck, for example one limits key per account.
 
+**Ready-made layouts.** Drag any key onto your deck, open its settings and press **Set up the ready-made layout**: the plugin adds a *Stream Deck Control for Orca* profile for your device (Mini, Stream Deck / MK.2, XL or Stream Deck +) with every key in place, and switches to it. Your own profiles stay as they are.
+
 ![Every key](images/screenshots/keys.png)
 ![Attention](images/screenshots/attention.png)
+
+## In Orca: the Stream Deck panel
+
+No Stream Deck at hand? The Orca plugin shows the same things in Orca itself:
+
+- a **Stream Deck** panel in the right sidebar: what needs you (agents, bot tasks, decisions), one click to open each; every AI account's limits with reset times; memory pressure, swap and MCP servers, with *Resume* for paused apps; and whether the deck is connected;
+- a **status bar item**, “2 need you”, shown only while something waits; click it to open the next one;
+- **Cmd+Alt+N** (*Open the next agent that needs you*) from anywhere in Orca, the same as pressing the Agents key.
+
+![The panel in Orca](images/screenshots/panel.png)
 
 ## Languages
 
@@ -29,18 +41,18 @@ English, Deutsch, Español, Français, 日本語, 한국어, 简体中文, 繁�
 
 ## Install
 
-You need macOS 13 or newer, [Orca](https://www.onorca.dev) 1.4.248 or newer, and the Elgato Stream Deck app 7.1 or newer with a Stream Deck (any model, a Mini works).
+You need macOS 13 or newer and [Orca](https://www.onorca.dev) 1.4.248 or newer; for the keys, the Elgato Stream Deck app 7.1 or newer with a Stream Deck (any model, a Mini works).
 
-The project has two parts. The **Stream Deck plugin** is the one you need; the **Orca plugin** is optional and makes agent keys update the moment an agent changes state.
+The project has two parts, and each works without the other: the **Stream Deck plugin** for the keys, and the **Orca plugin** for the panel, the status bar item and instant key updates.
 
 1. **Stream Deck plugin.** Download `stream-deck-control-for-orca-<version>.streamDeckPlugin` from the [latest release](https://github.com/web-monster/stream-deck-control-for-orca/releases/latest) and double-click it. In the Stream Deck app, drag keys from the **Stream Deck Control for Orca** category onto your deck.
-2. **Orca plugin (optional).** In Orca open Settings → Plugins and find **Stream Deck Control for Orca**, or install from Git with `https://github.com/web-monster/stream-deck-control-for-orca`. It adds two commands: *Install the Stream Deck plugin* and *Show status*.
+2. **Orca plugin.** In Orca open Settings → Plugins and find **Stream Deck Control for Orca**, or install from Git with `https://github.com/web-monster/stream-deck-control-for-orca`. It adds the **Stream Deck** panel, the status bar item and Cmd+Alt+N, makes agent keys update the moment an agent changes state, and has the commands *Install the Stream Deck plugin* and *Show status*.
 
 Check a download: `shasum -a 256 -c SHA256SUMS`, or with the GitHub CLI `gh attestation verify <file> --repo web-monster/stream-deck-control-for-orca` (every release is built and signed by GitHub Actions from this repository).
 
 ## How it works
 
-The Stream Deck plugin runs in the Elgato app's own Node.js and has no dependencies. It reads Orca the same way the `orca` command line does:
+The Stream Deck plugin runs in the Elgato app's own Node.js and has no dependencies; the Orca plugin's worker runs the same code in Orca's plugin host for the panel. Both read Orca the same way the `orca` command line does:
 
 - **Agents** from Orca's local runtime socket (`worktree.ps`), every 1.5 s, or at once when the Orca plugin reports a change.
 - **Limits** from Orca's own usage tracker (`accounts.list`, the same numbers Orca shows), every 3 minutes. The plugin never reads or stores any provider's token.
@@ -65,8 +77,8 @@ See [docs/troubleshooting.md](docs/troubleshooting.md).
 npm test                 # unit tests (node:test, no dependencies)
 npm run render           # every key from demo data, as SVG, into dist/keys
 npm run images           # cover and screenshots (macOS, needs Google Chrome)
-npm run video            # dist/demo.mp4 and images/demo.gif (macOS, needs Google Chrome and ffmpeg)
-npm run pack             # dist/*.streamDeckPlugin and SHA256SUMS
+npm run video            # dist/demo.mp4 and dist/demo.gif, published on the media branch (macOS, Chrome, ffmpeg)
+npm run pack             # dist/*.streamDeckPlugin (with the ready-made profiles) and SHA256SUMS
 npm run validate:streamdeck
 orca plugin validate .
 ```
