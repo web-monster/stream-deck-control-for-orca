@@ -3,7 +3,17 @@
 ## Two plugins
 
 - **Stream Deck plugin** (`streamdeck/io.github.web-monster.stream-deck-control.sdPlugin`): plain JavaScript run by the Elgato app's bundled Node.js 24 (`"Nodejs": {"Version": "24"}`, app 7.1+). No dependencies, no build step. It talks to the Elgato app over its WebSocket and draws every key as SVG.
-- **Orca plugin** (`orca-plugin.json`, `orca/worker.mjs`): optional. On every `agent.status.changed` event it writes `~/Library/Application Support/stream-deck-control-for-orca/orca-events.json` (a timestamp and the new state, nothing else). The Stream Deck plugin watches that folder and refreshes its agent keys at once. Orca stops idle plugin workers after a while; the Stream Deck plugin keeps polling, so nothing depends on the worker.
+- **Orca plugin** (`orca-plugin.json`, `orca/worker.mjs`, `orca/panel/`): a `trusted-worker` plugin. Its worker loads the Stream Deck plugin's own modules (`agents.js`, `limits.js`, `health.js`) and:
+  - answers the **Stream Deck panel** (`orca/panel/index.html`, plain HTML and JavaScript in Orca's isolated plugin frame, no network) through `plugin.request`: `snapshot` (what it already knows, drawn at once), `state` (fresh), `open`, `resume` and others;
+  - keeps the **status bar item** `needs-you` current with `statusBar.update`, polling agents every 4 s; Orca keeps a worker with status bar items running while the plugin is enabled;
+  - registers **Cmd+Alt+N**, *Open the next agent that needs you*, the same walk as the Agents key;
+  - on every `agent.status.changed` event writes `~/Library/Application Support/stream-deck-control-for-orca/orca-events.json` (a timestamp and the new state, nothing else). The Stream Deck plugin watches that folder and refreshes its agent keys at once.
+
+  The two plugins share `acks.json` (finished agents you have opened): each re-reads it when the other wrote, so an agent opened in the panel is read on the deck too.
+
+## Ready-made layouts
+
+`scripts/profiles.mjs` describes one profile per device (Mini, Stream Deck / MK.2, XL, Stream Deck +). `scripts/pack.mjs` builds them into the package as `profiles/*.streamDeckProfile`: they are archives, so they exist only in the release, never in the repository. *Set up the ready-made layout* in a key's settings sends `switchToProfile` for that key's device; the Elgato app asks to install the profile the first time, then shows it. Only the Mini layout was tried on a real device so far.
 
 ## What the Stream Deck plugin reads
 

@@ -16,3 +16,9 @@ Look at the log first: `~/Library/Application Support/com.elgato.StreamDeck/Plug
 **Keys update slowly.** Install the Orca plugin: it wakes the deck on every agent status change. Run *Stream Deck Control: Show status* in Orca to see whether the two plugins see each other.
 
 **A press does nothing.** The key flashes a warning when an action fails, and the log has one line per press.
+
+**“Set up the ready-made layout” does nothing.** The Elgato app shows a ready-made profile only for a Mini, a Stream Deck / MK.2, an XL or a Stream Deck +; other devices get a warning on the key. Otherwise the app asks to install the profile: accept, and it appears in the profile list as *Stream Deck Control for Orca*.
+
+**The Stream Deck panel is empty in Orca.** It needs the Orca plugin enabled (Settings → Plugins). Open the plugin's logs there, or run `orca plugin logs web-monster.stream-deck-control`.
+
+**Cmd+Alt+N does nothing.** Another plugin or app may use the same shortcut. Run *Stream Deck Control: Open the next agent that needs you* from the command palette instead.

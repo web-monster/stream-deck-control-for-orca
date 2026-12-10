@@ -27,12 +27,24 @@ const GATES_EVERY_MS = 10_000;
 
 function makeAgents({ log, ackFile, demo }) {
   // ---------- acks: finished agents read through the deck, persisted ----------
+  // The Stream Deck plugin and the Orca plugin's worker share this file: each re-reads it when the
+  // other has written, and merges before writing, so an agent opened on one side is read on both.
   let acks = {};
-  try { acks = JSON.parse(fs.readFileSync(ackFile, 'utf8')) || {}; } catch {}
+  let ackMtime = 0;
+  function loadAcks() {
+    try {
+      const m = fs.statSync(ackFile).mtimeMs;
+      if (m === ackMtime) return;
+      acks = { ...(JSON.parse(fs.readFileSync(ackFile, 'utf8')) || {}), ...acks };
+      ackMtime = m;
+    } catch {}
+  }
+  loadAcks();
   function saveAcks() {
+    loadAcks();
     const now = Date.now();
     for (const [k, t] of Object.entries(acks)) if (now - t > ACK_TTL_MS) delete acks[k];
-    try { fs.writeFileSync(ackFile, JSON.stringify(acks)); } catch (e) { log(`ack save failed: ${e.message}`); }
+    try { fs.writeFileSync(ackFile, JSON.stringify(acks)); ackMtime = fs.statSync(ackFile).mtimeMs; } catch (e) { log(`ack save failed: ${e.message}`); }
   }
   const episode = (a) => `${a.paneKey}@${a.startedAt}`;
 
@@ -124,6 +136,7 @@ function makeAgents({ log, ackFile, demo }) {
       snapshot = { ok: false, error: 'orca_off', agents: [], botItems: [], gates: [] };
       return snapshot;
     }
+    loadAcks();
     try {
       const r = await orca.call('worktree.ps', {}, ['worktree', 'ps']);
       const agents = [];

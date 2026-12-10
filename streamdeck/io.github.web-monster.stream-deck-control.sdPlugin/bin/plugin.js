@@ -253,7 +253,8 @@ function connect() {
     const type = k ? devices.get(k.device) : undefined;
     const profile = PROFILE_BY_TYPE[type];
     if (!k || !profile) { log(`no ready-made layout for device type ${type}`); send({ event: 'showAlert', context }); return; }
-    send({ event: 'switchToProfile', context, device: k.device, payload: { profile } });
+    // Elgato's own SDK sends the plugin's registration UUID as the context of this plugin-level command.
+    send({ event: 'switchToProfile', context: args.pluginUUID, device: k.device, payload: { profile } });
     log(`layout: ${profile}`);
   }
   ws.onmessage = async (m) => {
